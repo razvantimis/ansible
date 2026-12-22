@@ -21,7 +21,7 @@ ansible-playbook local.yml --tags "apps" --ask-become-pass --ask-vault-pass
 ansible-playbook local.yml --tags "ssh,git,terminal" --ask-become-pass --ask-vault-pass
 ```
 
-Available tags: `ssh`, `git`, `runtimes`, `terminal`, `macos`, `apps`, `window-manager`, `dotfiles`, `check`
+Available tags: `ssh`, `git`, `runtimes`, `terminal`, `macos`, `apps`, `claude`, `window-manager`, `dotfiles`, `check`
 
 `check` runs last in a full run and can be run alone (`--tags check`) to verify dotfile links, AeroSpace and the terminal stack after a reboot.
 
@@ -40,6 +40,8 @@ Available tags: `ssh`, `git`, `runtimes`, `terminal`, `macos`, `apps`, `window-m
 - `profiles/<profile>.yml` - Per-machine config: git identity, `source_key` (vaulted key, personal only), `profile_cask_packages`. Selected with `-e profile=...`, default `personal`
 - `apps-config.yml` - Lists of Homebrew packages, casks, npm packages, VSCode extensions
 - `osx-config.yml` - macOS system defaults (100+ preferences)
+
+**Claude accounts** (`tasks/claude-accounts.yml`, `scripts/claude-as.ts`): `claude_profiles` in the profile vars lists Claude Code accounts beside the default `~/.claude` login. Each gets `~/.claude-profiles/<name>` as its `CLAUDE_CONFIG_DIR`, sharing skills, settings, sessions and memory with `~/.claude` through symlinks. `claude-as <name> ...` runs claude as that account. Login is manual and once per machine: `claude-as <name> auth login`.
 
 **Key Patterns**:
 - Uses `include_tasks` with tag inheritance
