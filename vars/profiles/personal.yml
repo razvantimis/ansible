@@ -7,3 +7,7 @@ source_key: "{{ playbook_dir }}/secrets/id_ed25519"
 
 profile_cask_packages:
   - google-drive
+
+# Claude Code accounts besides the default ~/.claude login (tasks/claude-accounts.yml).
+claude_profiles:
+  - ultra

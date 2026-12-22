@@ -52,6 +52,14 @@
       tags:
         - dotfiles
     - include_tasks:
+        file: tasks/claude-accounts.yml
+        apply:
+          tags:
+            - claude
+      tags:
+        - claude
+      when: claude_profiles | default([]) | length > 0
+    - include_tasks:
         file: tasks/window-manager.yml
         apply:
           tags:

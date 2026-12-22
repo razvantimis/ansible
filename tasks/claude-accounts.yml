@@ -1,0 +1,26 @@
+# Extra Claude Code accounts beside the default ~/.claude login, switched with
+# `claude-as <profile>` instead of re-running OAuth. Each profile shares skills,
+# settings, sessions and memory with ~/.claude; only the login is separate.
+# Logging in stays manual: claude-as <profile> auth login.
+
+- name: Make claude-as executable
+  file:
+    path: "{{ playbook_dir }}/scripts/claude-as.ts"
+    mode: 0755
+
+- name: Create ~/.local/bin
+  file:
+    path: "{{ ansible_env.HOME }}/.local/bin"
+    state: directory
+
+- name: Link claude-as onto PATH
+  file:
+    src: "{{ playbook_dir }}/scripts/claude-as.ts"
+    dest: "{{ ansible_env.HOME }}/.local/bin/claude-as"
+    state: link
+    force: yes
+
+- name: Create Claude account profiles
+  command: mise exec node -- node "{{ playbook_dir }}/scripts/claude-as.ts" setup {{ item }}
+  loop: "{{ claude_profiles }}"
+  changed_when: false
